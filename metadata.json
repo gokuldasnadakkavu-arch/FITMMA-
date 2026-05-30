@@ -1,0 +1,6 @@
+{
+  "name": "FiTMMA Gym Website",
+  "description": "Official premium portal detailing physical combat training, martial arts, workout schedules, admission records, and attendance check-ins for FiTMMA Gym, Kerala.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
