@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, ArrowRight, Phone, Dumbbell, Award, MapPin, Calendar, Users, FileText, CheckSquare, Image as ImageIcon, Info, HelpCircle } from 'lucide-react';
-import { LOGO_IMAGE } from '../data';
+import { EMBLEM_IMAGE } from '../data';
 
 interface HeaderProps {
   activeSection: string;
@@ -51,13 +51,14 @@ export default function Header({ activeSection, setActiveSection, onJoinClick, o
           id="hdr-logo-container"
         >
           <img 
-            src={LOGO_IMAGE} 
+            src={EMBLEM_IMAGE} 
             alt="FiTMMA Logo" 
             className="h-11 w-11 rounded-lg object-contain transition-transform group-hover:scale-105" 
             referrerPolicy="no-referrer"
           />
-          <span className="font-sans text-xl font-extrabold uppercase tracking-wider text-white">
-            FiT<span className="text-red-500">MMA</span>
+          <span className="font-sans text-xl font-extrabold uppercase tracking-wider">
+            <span className="bg-gradient-to-r from-[#7b219e] to-[#bd1b9e] bg-clip-text text-transparent">FiT</span>
+            <span className="bg-gradient-to-r from-[#bd1b9e] via-[#e1245c] to-[#f05c2a] bg-clip-text text-transparent">MMA</span>
           </span>
         </div>
 
@@ -146,12 +147,15 @@ export default function Header({ activeSection, setActiveSection, onJoinClick, o
                   <div className="flex items-center justify-between border-b border-zinc-850 pb-5">
                     <div className="flex items-center space-x-2">
                       <img 
-                        src={LOGO_IMAGE} 
+                        src={EMBLEM_IMAGE} 
                         alt="FiTMMA Logo" 
                         className="h-8 w-8 rounded object-contain" 
                         referrerPolicy="no-referrer"
                       />
-                      <span className="font-sans text-lg font-bold tracking-wider text-white">FiTMMA</span>
+                      <span className="font-sans text-lg font-extrabold uppercase tracking-wider">
+                        <span className="bg-gradient-to-r from-[#7b219e] to-[#bd1b9e] bg-clip-text text-transparent">FiT</span>
+                        <span className="bg-gradient-to-r from-[#bd1b9e] via-[#e1245c] to-[#f05c2a] bg-clip-text text-transparent">MMA</span>
+                      </span>
                     </div>
                     <button
                       id="close-drawer-btn"

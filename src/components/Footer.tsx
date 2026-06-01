@@ -1,5 +1,5 @@
 import { Dumbbell, Shield, ArrowUp, Instagram, Facebook, Youtube, MessageCircle, MapPin } from 'lucide-react';
-import { LOGO_IMAGE } from '../data';
+import { EMBLEM_IMAGE } from '../data';
 
 interface FooterProps {
   onNavigate: (section: string) => void;
@@ -21,13 +21,14 @@ export default function Footer({ onNavigate }: FooterProps) {
           <div className="md:col-span-5 space-y-4">
             <div className="flex cursor-pointer items-center space-x-2.5" onClick={() => onNavigate('home')}>
               <img 
-                src={LOGO_IMAGE} 
-                alt="FiTMMA Logo" 
+                src={EMBLEM_IMAGE} 
+                alt="FiTMMA Emblem" 
                 className="h-10 w-10 rounded object-contain" 
                 referrerPolicy="no-referrer"
               />
-              <span className="font-sans text-lg font-bold uppercase tracking-wider text-white">
-                FiT<span className="text-red-500">MMA</span>
+              <span className="font-sans text-lg font-extrabold uppercase tracking-wider">
+                <span className="bg-gradient-to-r from-[#7b219e] to-[#bd1b9e] bg-clip-text text-transparent">FiT</span>
+                <span className="bg-gradient-to-r from-[#bd1b9e] via-[#e1245c] to-[#f05c2a] bg-clip-text text-transparent">MMA</span>
               </span>
             </div>
             

@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { Shield, Sparkles, Activity, Award, Flame, Users, Apple, Heart, ChevronRight } from 'lucide-react';
-import { HERO_IMAGE } from '../data';
+import { HERO_IMAGE, EMBLEM_IMAGE } from '../data';
 
 interface HomeSectionProps {
   onNavigate: (section: string) => void;
@@ -76,15 +76,23 @@ export default function HomeSection({ onNavigate }: HomeSectionProps) {
             
             {/* Left Content Column */}
             <div className="lg:col-span-7 flex flex-col space-y-6 text-left relative z-10">
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex w-fit items-center space-x-2 rounded-full border border-red-500/30 bg-red-500/5 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-red-500"
-              >
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />
-                <span>Next-Gen Fitness & Martial Arts</span>
-              </motion.div>
+              <div className="flex items-center space-x-4">
+                <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-2 shrink-0 shadow-lg shadow-black/50">
+                  <img 
+                    src={EMBLEM_IMAGE} 
+                    alt="FiTMMA Emblem" 
+                    className="h-14 w-14 object-contain"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div className="flex flex-col space-y-1">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-red-500">Official Portal</span>
+                  <div className="inline-flex w-fit items-center space-x-2 rounded-full border border-red-500/30 bg-red-500/5 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-red-500">
+                    <span className="h-1 w-1 animate-pulse rounded-full bg-red-500" />
+                    <span>Active Program Online</span>
+                  </div>
+                </div>
+              </div>
 
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
@@ -93,7 +101,7 @@ export default function HomeSection({ onNavigate }: HomeSectionProps) {
                 className="font-sans text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl"
               >
                 Transform Your Body, <br />
-                <span className="bg-gradient-to-r from-red-500 via-rose-500 to-orange-500 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#7b219e] via-[#e1245c] to-[#f05c2a] bg-clip-text text-transparent">
                   Strengthen Your Mind
                 </span>
               </motion.h1>
@@ -163,8 +171,13 @@ export default function HomeSection({ onNavigate }: HomeSectionProps) {
               {/* Overlaid Floating Indicator Badge */}
               <div className="absolute bottom-6 left-6 right-6 z-20 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-4 backdrop-blur-md">
                 <div className="flex items-center space-x-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-650 text-white">
-                    <Shield className="h-5 w-5" />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-zinc-900 border border-zinc-800 overflow-hidden">
+                    <img 
+                      src={EMBLEM_IMAGE} 
+                      alt="FiTMMA Emblem" 
+                      className="h-9 w-9 object-contain" 
+                      referrerPolicy="no-referrer"
+                    />
                   </div>
                   <div>
                     <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-white">FiTMMA Professional Zone</h4>
@@ -180,25 +193,55 @@ export default function HomeSection({ onNavigate }: HomeSectionProps) {
 
       {/* 2.2 Welcome Section */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" id="welcome-sec">
-        <div className="rounded-3xl border border-zinc-850 bg-zinc-900/40 p-8 sm:p-12 lg:p-16 backdrop-blur-sm relative overflow-hidden">
+        <div className="rounded-3xl border border-zinc-850 bg-zinc-900/40 p-8 sm:p-12 backdrop-blur-sm relative overflow-hidden">
           <div className="absolute -right-24 -top-24 h-48 w-48 rounded-full bg-red-600/10 blur-3xl" />
           <div className="absolute -left-24 -bottom-24 h-48 w-48 rounded-full bg-red-900/5 blur-3xl" />
 
-          <div className="max-w-3xl space-y-6 relative z-10">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-red-500">Welcome to FiTMMA</span>
-            <h2 className="font-sans text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Where Fitness Meets Martial Arts
-            </h2>
-            <div className="h-1 w-20 bg-red-650 rounded" />
-            <p className="font-sans text-base leading-relaxed text-zinc-300 sm:text-lg">
-              Welcome to FiTMMA, where fitness meets martial arts. Our mission is to help individuals 
-              improve their health, build strength, increase confidence, and achieve long-term 
-              wellness through expert coaching and personalized training programs.
-            </p>
-            <p className="font-sans text-sm text-zinc-400 leading-relaxed">
-              Whether your interest is professional MMA combat modeling, standard fat loss, functional structural recovery, or 
-              self-defense tactics, our state-of-the-art facility provides the perfect atmosphere for growth.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            {/* Left text column */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-red-500">Welcome to FiTMMA</span>
+              <h2 className="font-sans text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                Where Fitness Meets Martial Arts
+              </h2>
+              <div className="h-1 w-20 bg-red-650 rounded" />
+              <p className="font-sans text-base leading-relaxed text-zinc-350 sm:text-lg">
+                Welcome to FiTMMA, where fitness meets martial arts. Our mission is to help individuals 
+                improve their health, build strength, increase confidence, and achieve long-term 
+                wellness through expert coaching and personalized training programs.
+              </p>
+              <p className="font-sans text-sm text-zinc-400 leading-relaxed">
+                Whether your interest is professional MMA combat modeling, standard fat loss, functional structural recovery, or 
+                self-defense tactics, our state-of-the-art facility provides the perfect atmosphere for growth.
+              </p>
+            </div>
+
+            {/* Right Brand Badge column */}
+            <div className="lg:col-span-5 flex justify-center w-full">
+              <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-950/80 p-6 flex flex-col items-center text-center space-y-4 shadow-xl shadow-black/80 backdrop-blur-md">
+                <div className="relative rounded-xl overflow-hidden bg-zinc-900/50 border border-zinc-800 p-4 w-40 h-40 flex items-center justify-center">
+                  <img 
+                    src={EMBLEM_IMAGE} 
+                    alt="FiTMMA Seal" 
+                    className="w-36 h-36 object-contain"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <h4 className="font-sans text-sm font-extrabold text-white">OFFICIAL EMBLEM & LOGO</h4>
+                  <p className="font-mono text-[9px] text-zinc-500 tracking-wider">REGISTRATION ID: FTM-MAL-2024-KRL</p>
+                </div>
+                <p className="font-sans text-[11px] text-zinc-400 leading-relaxed">
+                  Certified physical athletic biomechanics and professional martial arts conditioning systems.
+                </p>
+                <div className="w-full h-px bg-zinc-905 bg-zinc-900" />
+                <div className="flex gap-4 text-[10px] font-mono text-zinc-500 justify-center">
+                  <span>EST. 2024</span>
+                  <span>•</span>
+                  <span>NADAKKAVU</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

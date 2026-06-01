@@ -1,9 +1,10 @@
 import { WorkoutPlan, GymEvent, GalleryItem, Member } from './types';
 
-// Paths to the generated premium assets
+// Paths to static and premium assets
 export const HERO_IMAGE = '/src/assets/images/fitmma_hero_1780124346880.png';
 export const GYM_INTERIOR_IMAGE = '/src/assets/images/fitmma_gym_1780124370127.png';
-export const LOGO_IMAGE = '/src/assets/images/fitmma_logo_1780126003577.png';
+export const LOGO_IMAGE = '/logo.png';
+export const EMBLEM_IMAGE = '/emblem.png';
 
 export interface ProgramCategory {
   title: string;
